@@ -12,10 +12,20 @@ pipeline {
         }
 
         stage('Build and Unit Test') {
-            steps {
-                sh 'mvn clean verify'
-            }
-        }
+    steps {
+        sh '''
+            export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+            export PATH=$JAVA_HOME/bin:$PATH
+
+            echo "Checking Java used by Maven:"
+            java -version
+            javac -version
+            mvn -version
+
+            mvn clean verify
+        '''
+    }
+}
 
         stage('Artifact Packaging') {
             steps {
